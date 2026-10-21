@@ -4,6 +4,11 @@ WORKDIR "/application"
 # Install Python and venv
 RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirror.eu.oneandone.net/ubuntu/|g' /etc/apt/sources.list \
     && apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && curl -fsSL https://packages.sury.org/php/apt.gpg -o /etc/apt/keyrings/sury-php.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/php $(. /etc/os-release && echo $VERSION_CODENAME) main" > /etc/apt/sources.list.d/ondrej-php.list \
+    && apt-get update \
+    && apt-get install -y --only-upgrade 'php8.4-*' \
     && apt-get install -y python3 python3-pip python3-venv git php8.4-pgsql \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/*
