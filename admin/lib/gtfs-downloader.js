@@ -5,15 +5,23 @@ const unzipper = require('unzipper');
 const GTFS_URL = 'https://www.zet.hr/gtfs-scheduled/latest';
 
 async function downloadAndExtract(tempDir) {
-  fs.mkdirSync(tempDir, { recursive: true });
-
   const response = await fetch(GTFS_URL);
   if (!response.ok) {
     throw new Error(`Failed to download GTFS: ${response.status} ${response.statusText}`);
   }
 
   const buffer = Buffer.from(await response.arrayBuffer());
-  const directory = await unzipper.Open.buffer(buffer);
+  return extractFromBuffer(buffer, tempDir);
+}
+
+async function extractFromBuffer(buffer, tempDir) {
+  fs.mkdirSync(tempDir, { recursive: true });
+  let directory;
+  try {
+    directory = await unzipper.Open.buffer(buffer);
+  } catch (err) {
+    throw new Error('Invalid zip file');
+  }
 
   const needed = ['shapes.txt', 'trips.txt'];
   for (const entry of directory.files) {
@@ -36,4 +44,4 @@ async function downloadAndExtract(tempDir) {
   };
 }
 
-module.exports = { downloadAndExtract };
+module.exports = { downloadAndExtract, extractFromBuffer };

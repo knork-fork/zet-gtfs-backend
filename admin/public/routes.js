@@ -12,6 +12,8 @@
 
   // --- DOM refs ---
   const btnPull = document.getElementById('btn-pull');
+  const btnUpload = document.getElementById('btn-upload');
+  const fileUpload = document.getElementById('file-upload');
   const btnPublish = document.getElementById('btn-publish');
   const btnCancel = document.getElementById('btn-cancel');
   const statusText = document.getElementById('status-text');
@@ -25,6 +27,7 @@
   function setStatus(msg) { statusText.textContent = msg; }
   function setButtons(pull, publish, cancel) {
     btnPull.disabled = !pull;
+    btnUpload.disabled = !pull;
     btnPublish.disabled = !publish;
     btnCancel.disabled = !cancel;
   }
@@ -237,11 +240,39 @@
   }
 
   // --- Actions ---
+  async function doUpload(file) {
+    setButtons(false, false, false);
+    setStatus('Uploading and generating GTFS routes...');
+    try {
+      const res = await fetch('/admin/api/routes/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/zip' },
+        body: file,
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: res.statusText }));
+        throw new Error(err.error || res.statusText);
+      }
+      await handlePullResult(await res.json(), 'Upload');
+    } catch (err) {
+      setStatus('Upload failed: ' + err.message);
+      setButtons(true, false, false);
+    }
+  }
+
   async function doPull() {
     setButtons(false, false, false);
     setStatus('Downloading and generating GTFS routes...');
     try {
-      const result = await apiPost('/admin/api/routes/pull');
+      await handlePullResult(await apiPost('/admin/api/routes/pull'), 'Pull');
+    } catch (err) {
+      setStatus('Pull failed: ' + err.message);
+      setButtons(true, false, false);
+    }
+  }
+
+  async function handlePullResult(result, label) {
+    {
       freshData = result.freshData || {};
       const freshIds = result.routeIds || [];
 
@@ -251,10 +282,7 @@
       stagedPicks = {};
 
       enterComparing();
-      setStatus('Pull complete. ' + freshIds.length + ' routes generated.');
-    } catch (err) {
-      setStatus('Pull failed: ' + err.message);
-      setButtons(true, false, false);
+      setStatus(label + ' complete. ' + freshIds.length + ' routes generated.');
     }
   }
 
@@ -369,6 +397,12 @@
 
   // --- Init ---
   btnPull.addEventListener('click', doPull);
+  btnUpload.addEventListener('click', () => fileUpload.click());
+  fileUpload.addEventListener('change', () => {
+    const file = fileUpload.files[0];
+    fileUpload.value = '';
+    if (file) doUpload(file);
+  });
   btnPublish.addEventListener('click', doPublish);
   btnCancel.addEventListener('click', doCancel);
   recoverState();

@@ -343,3 +343,8 @@ th {
   color: #27ae60;
   font-weight: 700;
 }
+
+.manual-link {
+  font-size: 12px;
+  color: #666;
+}

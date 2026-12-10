@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const { Pool } = require('pg');
 const path = require('path');
 const fs = require('fs');
-const { downloadAndExtract } = require('./lib/gtfs-downloader');
+const { downloadAndExtract, extractFromBuffer } = require('./lib/gtfs-downloader');
 const { generateAllRoutes } = require('./lib/geojson-generator');
 
 const app = express();
@@ -272,7 +272,7 @@ app.get('/admin/api/routes/resume', (req, res) => {
   res.json({ routeIds, freshData, stagedRoutes: getStagedRoutes() });
 });
 
-app.post('/admin/api/routes/pull', async (req, res) => {
+async function runPull(req, res, getFiles, logMsg) {
   if (hasTempPull()) {
     return res.status(409).json({ error: 'A pull already exists. Publish or cancel first.' });
   }
@@ -281,14 +281,14 @@ app.post('/admin/api/routes/pull', async (req, res) => {
     const workDir = path.join(TEMP_DIR, '_work');
     fs.mkdirSync(workDir, { recursive: true });
 
-    const { shapesPath, tripsPath } = await downloadAndExtract(workDir);
+    const { shapesPath, tripsPath } = await getFiles(workDir);
     const generated = generateAllRoutes(shapesPath, tripsPath, TEMP_DIR);
 
     // Clean up work files
     fs.rmSync(workDir, { recursive: true, force: true });
 
     const routeIds = Object.keys(generated).map(Number).sort((a, b) => a - b);
-    await logAction(req.session.user, 'routes_pull', `Pulled fresh GTFS geojson, ${routeIds.length} routes generated`);
+    await logAction(req.session.user, 'routes_pull', `${logMsg}, ${routeIds.length} routes generated`);
 
     res.json({ routeIds, freshData: generated });
   } catch (err) {
@@ -297,7 +297,19 @@ app.post('/admin/api/routes/pull', async (req, res) => {
     fs.mkdirSync(TEMP_DIR, { recursive: true });
     res.status(500).json({ error: err.message });
   }
-});
+}
+
+app.post('/admin/api/routes/pull', (req, res) =>
+  runPull(req, res, downloadAndExtract, 'Pulled fresh GTFS geojson'));
+
+app.post('/admin/api/routes/upload',
+  express.raw({ type: '*/*', limit: '100mb' }),
+  (req, res) => {
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
+      return res.status(400).json({ error: 'No file received' });
+    }
+    return runPull(req, res, (dir) => extractFromBuffer(req.body, dir), 'Generated geojson from manually uploaded GTFS zip');
+  });
 
 app.get('/admin/api/routes/current/:id', (req, res) => {
   const routeId = parseInt(req.params.id, 10);
