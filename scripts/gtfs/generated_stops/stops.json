@@ -1094,8 +1094,8 @@
   {
     "stop_id": "185_8",
     "stop_name": "Zapruđe",
-    "stop_lat": "45.778577",
-    "stop_lon": "16.001030"
+    "stop_lat": "45.779575",
+    "stop_lon": "16.001683"
   },
   {
     "stop_id": "185_14",
@@ -1730,32 +1730,26 @@
   {
     "stop_id": "236_1",
     "stop_name": "Kvaternikov trg",
-    "stop_lat": "45.814575",
-    "stop_lon": "15.995921"
+    "stop_lat": "45.814959",
+    "stop_lon": "15.997048"
   },
   {
     "stop_id": "236_2",
     "stop_name": "Kvaternikov trg",
-    "stop_lat": "45.815284",
-    "stop_lon": "15.997631"
-  },
-  {
-    "stop_id": "236_10",
-    "stop_name": "Kvaternikov trg",
-    "stop_lat": "74.194200",
-    "stop_lon": "70.743484"
+    "stop_lat": "45.815322",
+    "stop_lon": "15.997606"
   },
   {
     "stop_id": "236_13",
     "stop_name": "Kvaternikov trg",
-    "stop_lat": "52.909696",
-    "stop_lon": "29.683367"
+    "stop_lat": "45.814947",
+    "stop_lon": "15.997276"
   },
   {
     "stop_id": "236_14",
     "stop_name": "Kvaternikov trg",
-    "stop_lat": "45.814723",
-    "stop_lon": "15.996434"
+    "stop_lat": "45.814947",
+    "stop_lon": "15.997276"
   },
   {
     "stop_id": "238_23",
@@ -7676,8 +7670,8 @@
   {
     "stop_id": "918_23",
     "stop_name": "Sarajevska - Hrelić",
-    "stop_lat": "45.765220",
-    "stop_lon": "16.006752"
+    "stop_lat": "45.765490",
+    "stop_lon": "16.006966"
   },
   {
     "stop_id": "918_24",
@@ -8192,8 +8186,8 @@
   {
     "stop_id": "966_21",
     "stop_name": "Remete",
-    "stop_lat": "45.850254",
-    "stop_lon": "15.993339"
+    "stop_lat": "45.848844",
+    "stop_lon": "15.990301"
   },
   {
     "stop_id": "966_23",
@@ -13760,8 +13754,8 @@
   {
     "stop_id": "1780_18",
     "stop_name": "Zapruđe",
-    "stop_lat": "45.778054",
-    "stop_lon": "16.000903"
+    "stop_lat": "45.778950",
+    "stop_lon": "16.001836"
   },
   {
     "stop_id": "1781_11",
@@ -14388,6 +14382,18 @@
     "stop_lon": "16.021794"
   },
   {
+    "stop_id": "1921_23",
+    "stop_name": "Gata 13",
+    "stop_lat": "45.762626",
+    "stop_lon": "16.014670"
+  },
+  {
+    "stop_id": "1922_23",
+    "stop_name": "Sarajevska-rotor",
+    "stop_lat": "45.776975",
+    "stop_lon": "16.003017"
+  },
+  {
     "stop_id": "1923_24",
     "stop_name": "Tišinska ul. III odv",
     "stop_lat": "45.763583",
@@ -14506,6 +14512,12 @@
     "stop_name": "Velika Kosnica",
     "stop_lat": "45.767334",
     "stop_lon": "16.078276"
+  },
+  {
+    "stop_id": "1976_22",
+    "stop_name": "Petina",
+    "stop_lat": "45.755718",
+    "stop_lon": "16.098724"
   },
   {
     "stop_id": "1976_23",
@@ -15138,15 +15150,45 @@
     "stop_lon": "16.020665"
   },
   {
-    "stop_id": "2113_23",
-    "stop_name": "Šišićeva",
-    "stop_lat": "45.776963",
-    "stop_lon": "16.001041"
-  },
-  {
     "stop_id": "2115_24",
     "stop_name": "Soblinečka 22",
     "stop_lat": "45.903967",
     "stop_lon": "16.130337"
+  },
+  {
+    "stop_id": "2116_3",
+    "stop_name": "Ukrajinska",
+    "stop_lat": "45.773787",
+    "stop_lon": "16.003722"
+  },
+  {
+    "stop_id": "2116_4",
+    "stop_name": "Ukrajinska",
+    "stop_lat": "45.772741",
+    "stop_lon": "16.003963"
+  },
+  {
+    "stop_id": "2117_3",
+    "stop_name": "Murati",
+    "stop_lat": "45.769140",
+    "stop_lon": "16.005540"
+  },
+  {
+    "stop_id": "2117_4",
+    "stop_name": "Murati",
+    "stop_lat": "45.768091",
+    "stop_lon": "16.005805"
+  },
+  {
+    "stop_id": "2118_3",
+    "stop_name": "Kamenarka",
+    "stop_lat": "45.765271",
+    "stop_lon": "16.006810"
+  },
+  {
+    "stop_id": "2118_4",
+    "stop_name": "Kamenarka",
+    "stop_lat": "45.764357",
+    "stop_lon": "16.007078"
   }
 ]
