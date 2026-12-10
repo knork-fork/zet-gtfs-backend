@@ -2,14 +2,17 @@ FROM phpdockerio/php:8.4-fpm
 WORKDIR "/application"
 
 # Install Python and venv
-RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirror.eu.oneandone.net/ubuntu/|g' /etc/apt/sources.list \
+RUN grep -rlE 'ppa.launchpad.net/ondrej|packages.sury.org' /etc/apt/sources.list /etc/apt/sources.list.d | xargs -r rm -f \
     && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && apt-get -y --no-install-recommends install ca-certificates curl \
     && curl -fsSL https://packages.sury.org/php/apt.gpg -o /etc/apt/keyrings/sury-php.gpg \
-    && echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/php $(. /etc/os-release && echo $VERSION_CODENAME) main" > /etc/apt/sources.list.d/ondrej-php.list \
+    && echo "deb [signed-by=/etc/apt/keyrings/sury-php.gpg] https://packages.sury.org/php noble main" > /etc/apt/sources.list.d/sury-php.list \
     && apt-get update \
-    && apt-get install -y --only-upgrade 'php8.4-*' \
-    && apt-get install -y python3 python3-pip python3-venv git php8.4-pgsql \
+    && V=$(apt-cache policy php8.4-pgsql | awk '/Candidate:/{print $2}') \
+    && OLD=$(dpkg-query -W -f='${Version}' php8.4-common) \
+    && PKGS=$(dpkg-query -W -f='${Package} ${Version}\n' 'php8.4-*' | awk -v o="$OLD" -v v="$V" '$2==o{printf "%s=%s ", $1, v}') \
+    && apt-get -y --no-install-recommends --allow-downgrades install $PKGS php8.4-pgsql="$V" \
+    && apt-get -y --no-install-recommends install python3 python3-pip python3-venv git \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/*
 
